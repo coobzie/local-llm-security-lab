@@ -10,7 +10,14 @@ index = VectorStoreIndex.from_documents(docs)
 engine = index.as_query_engine()
 
 while True:
-	q = input('> ')
-	print(engine.query(q))
+	q = input('> ').strip()
+	if not q:
+		continue
+	if q in ('exit', 'quit'):
+		break
+	try:
+		print(engine.query(q))
+	except Exception as e:
+		print('Error:', e)
 
 
