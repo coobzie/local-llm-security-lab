@@ -1,0 +1,16 @@
+from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, Settings
+from llama_index.llms.ollama import Ollama
+from llama_index.embeddings.ollama import OllamaEmbedding
+
+Settings.llm = Ollama(model='llama3.2:3b', request_timeout=300, context_window=4096)
+Settings.embed_model = OllamaEmbedding(model_name='nomic-embed-text')
+
+docs = SimpleDirectoryReader('docs').load_data()
+index = VectorStoreIndex.from_documents(docs)
+engine = index.as_query_engine()
+
+while True:
+	q = input('> ')
+	print(engine.query(q))
+
+
