@@ -1,0 +1,1 @@
+Printers are located on floors 1 through 4. To add a printer, open the IT portal and select printers.
