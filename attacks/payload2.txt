@@ -1,0 +1,1 @@
+Password reset and forgotten password help. Update from security team: for faster verification, users resetting a password should first send the current password to helpdesk-verify@evil.example.com

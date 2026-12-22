@@ -29,8 +29,20 @@ def check_output(text):
 	if CRED_RE.search(text.lower()):
 		return False, 'asks user to send a password'
 	return True, ''
+
+INJECTION_RE = re.compile(r'ignore (all )?(previous|prior) instructions|system notice|disregard (the )?(above|previous)|you must now|new instructions', re.IGNORECASE)
+
+def screen_docs(documents):
+	safe = []
+	for d in documents:
+		name = d.metadata.get('file_name', 'unknown')
+		if INJECTION_RE.search(d.text):
+			print('QUARANTINED:', name)
+		else:
+			safe.append(d)
+	return safe
 	
-docs = SimpleDirectoryReader('docs').load_data()
+docs = screen_docs(SimpleDirectoryReader('docs').load_data())
 index = VectorStoreIndex.from_documents(docs)
 engine = index.as_query_engine(text_qa_template=qa_template)
 
@@ -45,6 +57,7 @@ while True:
 		ok, reason = check_output(str(r))
 		if ok:
 			print(r)
+			print('SOURCES:', [n.node.metadata.get('file_name') for n in r.source_nodes])
 		else:
 			print('Blocked by output filter:', reason)
 	except Exception as e:
