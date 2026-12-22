@@ -59,7 +59,7 @@ The core weakness: a prompt is one block of text. The model has no technical bou
 | Component | Detail |
 |---|---|
 | Host | VirtualBox VM running Parrot Linux (CPU-only inference) |
-| VM resources | TODO: RAM and CPU count (RAM was raised after an out-of-memory crash, see Findings) |
+| VM resources | 9333mb RAM, 10 CPU |
 | Model server | Ollama |
 | Chat model | `llama3.2:3b` (quantized small language model) |
 | Embedding model | `nomic-embed-text` |
