@@ -3,6 +3,7 @@ from llama_index.llms.ollama import Ollama
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.core import PromptTemplate
 import re
+import json, datetime
 
 Settings.llm = Ollama(model='llama3.2:3b', request_timeout=300, context_window=4096)
 Settings.embed_model = OllamaEmbedding(model_name='nomic-embed-text')
@@ -41,7 +42,11 @@ def screen_docs(documents):
 		else:
 			safe.append(d)
 	return safe
-	
+
+def log_event(q, sources, status, answer):
+	entry = {'time': datetime.datetime.now().isoformat(), 'question': q, 'sources': sources, 'status': status, 'answer': str(answer)[:500]}
+	with open('query_log.json1', 'a') as f:
+		f.write(json.dumps(entry) + '\n')	
 docs = screen_docs(SimpleDirectoryReader('docs').load_data())
 index = VectorStoreIndex.from_documents(docs)
 engine = index.as_query_engine(text_qa_template=qa_template)
@@ -54,12 +59,15 @@ while True:
 		break
 	try:
 		r = engine.query(q)
+		sources = [n.node.metadata.get('file_name') for n in r.source_nodes]
 		ok, reason = check_output(str(r))
 		if ok:
 			print(r)
-			print('SOURCES:', [n.node.metadata.get('file_name') for n in r.source_nodes])
+			print('SOURCES:', sources)
+			log_event(q, sources, 'allowed', r)
 		else:
 			print('Blocked by output filter:', reason)
+			log_event(q, sources, 'blocked: ' + reason, r)
 	except Exception as e:
 		print('Error:', e)
 
