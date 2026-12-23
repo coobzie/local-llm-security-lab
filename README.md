@@ -197,4 +197,4 @@ docs/                findings.md and working notes
 
 ---
 
-*Built as part of a career transition from IT support toward AI security. Security+ certified; working toward AI governance and ML security roles.*
+*Built as part of a knowledge transition toward AI security. Security+ certified; working toward AI governance and ML security education and speciality.*
